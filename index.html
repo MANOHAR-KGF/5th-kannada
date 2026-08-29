@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಪಾಠ ಯೋಜನೆ ಸಿದ್ಧತಾ ಸಾಧನ - 5ನೇ ತರಗತಿ ಸಿರಿ ಕನ್ನಡ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tiro+Kannada&family=Noto+Sans+Kannada:wght@400;600;700&display=swap');
+
+  :root{
+    --primary:#7a1f2b;
+    --primary-dark:#5a1620;
+    --accent:#c98a2c;
+    --bg:#f4efe6;
+    --card:#ffffff;
+    --border:#c9b79a;
+    --text:#2b2117;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans Kannada','Tiro Kannada',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    padding:20px;
+    padding-bottom: 40px;
+  }
+  h1,h2,h3{font-family:'Tiro Kannada',serif;}
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--primary);
+    color:#fff;
+    padding:14px 20px;
+    border-radius:10px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+  }
+  .toolbar h1{font-size:20px; margin:0; margin-right:auto;}
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    padding:9px 16px;
+    font-size:14px;
+    font-weight:600;
+    transition:.15s;
+  }
+  .btn-accent{background:var(--accent); color:#3a2600;}
+  .btn-accent:hover{filter:brightness(1.08);}
+  .btn-light{background:#fff; color:var(--primary);}
+  .btn-light:hover{background:#f0e6d6;}
+  .btn-danger{background:#a33232; color:#fff;}
+  .btn-danger:hover{background:#8a2727;}
+  .btn-outline{background:transparent; border:1px solid #fff; color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.15);}
+
+  .school-info{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:24px;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .school-info h2{margin-top:0; color:var(--primary); font-size:19px; border-bottom:2px solid var(--accent); padding-bottom:8px;}
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .field{display:flex; flex-direction:column; gap:4px;}
+  .field label{font-size:13px; font-weight:600; color:var(--primary-dark);}
+  .field input, .field select, textarea{
+    font-family:inherit;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:8px 10px;
+    font-size:14px;
+    background:#fffdf9;
+    color:var(--text);
+    width:100%;
+  }
+  .field input:focus, textarea:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+
+  #saveStatus{font-size:12px; color:#e9dcc3; margin-left:6px;}
+
+  .plans-container{display:flex; flex-direction:column; gap:28px;}
+
+  .lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px 22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    position:relative;
+  }
+  .lesson-card-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px; flex-wrap:wrap; gap:8px;
+  }
+  .lesson-card-header .tag{
+    background:var(--primary); color:#fff; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600;
+  }
+  .card-actions{display:flex; gap:8px;}
+  .card-actions button{padding:6px 12px; font-size:13px;}
+
+  .lp-title-row{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .lp-sub-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:12mm;
+    margin-bottom:12px;
+  }
+  .lp-fullwidth{margin-bottom:12px;}
+  textarea{resize:vertical; min-height:35px;}
+  .lp-capacity textarea{min-height:45px;}
+
+  table.plan-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:12px;
+  }
+  table.plan-table th, table.plan-table td{
+    border:1px solid var(--border);
+    padding:4px 5px;
+    vertical-align:top;
+  }
+  table.plan-table th{
+    background:#efe2c8;
+    color:var(--primary-dark);
+    font-size:12px;
+  }
+  table.plan-table td textarea{
+    width:100%; border:none; background:transparent; min-height:50px; font-size:12px;
+    padding:2px;
+  }
+  table.plan-table td textarea:focus{outline:1px dashed var(--accent);}
+  .stage-cell{
+    background:#faf3e6;
+    font-weight:700;
+    color:var(--primary);
+    text-align:center;
+    width:85px;
+  }
+
+  .resources-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;
+  }
+  .resources-row textarea{min-height:30px;}
+
+  .signature-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:16px; margin-bottom:15px;
+  }
+  .signature-row .field input{border-bottom:1px solid var(--text); border-top:none; border-left:none; border-right:none; border-radius:0; background:transparent;}
+
+  /* Screen Footer */
+  footer{text-align:center; color:#8a7c66; font-size:12px; margin-top:30px; padding-bottom:20px;}
+  footer a{color: var(--primary); text-decoration: none; font-weight: 600;}
+  footer a:hover{text-decoration: underline;}
+
+  /* ---------- PRINT & PDF STYLES ---------- */
+  @media print{
+    @page{ size:A4 landscape; margin:6mm; }
+    body{background:#fff; padding:0; font-size:11px;}
+    .toolbar, .card-actions, .screen-footer{display:none !important;}
+    .plans-container{gap:0;}
+    
+    .lesson-card{
+      box-shadow:none; 
+      border:none; 
+      padding:4px 6px; 
+      page-break-inside: avoid;
+      page-break-after: always;
+      height: 97vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .lesson-card:last-child{page-break-after: auto;}
+    
+    .school-info{
+      box-shadow:none; 
+      border:1px solid #333; 
+      padding:10px; 
+      margin-bottom:10px;
+      page-break-after: always;
+    }
+    
+    .print-footer{
+      display: block !important;
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9.5px;
+      color: #444;
+      border-top: 1px solid #bbb;
+      padding-top: 2px;
+    }
+    .print-footer a{
+      color: #7a1f2b;
+      text-decoration: none;
+    }
+
+    textarea{border:none !important; resize:none; padding:1px !important; min-height:28px !important;}
+    table.plan-table td textarea{min-height:42px !important;}
+    table.plan-table{margin-top:2px;}
+    .lp-title-row, .lp-sub-row, .lp-fullwidth, .resources-row{margin-bottom:4px !important;}
+    .signature-row{margin-top:8px !important; margin-bottom:22px !important;}
+
+    body.print-single .lesson-card{display:none !important;}
+    body.print-single .lesson-card.print-target{display:flex !important; page-break-after:auto; height:auto;}
+    body.print-single .school-info{display:block !important; page-break-after:avoid; margin-bottom:10px;}
+  }
+
+  .print-footer{display: none;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>📘 ಪಾಠ ಯೋಜನೆ ಸಿದ್ಧತಾ ಸಾಧನ - 5ನೇ ತರಗತಿ (ಸಿರಿ ಕನ್ನಡ)</h1>
+  <span id="saveStatus">ಸ್ವಯಂ ಉಳಿತಾಯ: ಸಿದ್ಧ</span>
+  <button class="btn-accent" onclick="loadAllLessons()">📑 ಎಲ್ಲಾ ಪಾಠಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ</button>
+  <button class="btn-outline" onclick="printAll()">🖨️ ಎಲ್ಲವನ್ನೂ ಪ್ರಿಂಟ್ ಮಾಡಿ (Print All)</button>
+  <button class="btn-danger" onclick="resetToDefault()" style="font-size:12px; padding:6px 10px;">🔄 ಡಿಫಾಲ್ಟ್ ಮರುಹೊಂದಿಸಿ</button>
+</div>
+
+<div class="school-info" id="schoolInfo">
+  <h2>ಶಾಲಾ ಮಾಹಿತಿ</h2>
+  <div class="info-grid">
+    <div class="field"><label>ಶಾಲೆಯ ಹೆಸರು</label><input type="text" id="schoolName" oninput="saveAll()"></div>
+    <div class="field"><label>ತಾಲೂಕು</label><input type="text" id="taluk" oninput="saveAll()"></div>
+    <div class="field"><label>ಜಿಲ್ಲೆ</label><input type="text" id="district" oninput="saveAll()"></div>
+    <div class="field"><label>ಕ್ಲಸ್ಟರ್ (ಸಂಕೀರ್ಣ)</label><input type="text" id="cluster" oninput="saveAll()"></div>
+    <div class="field"><label>ಶೈಕ್ಷಣಿಕ ವರ್ಷ</label><input type="text" id="year" value="2026-27" oninput="saveAll()"></div>
+    <div class="field"><label>ತರಗತಿ</label><input type="text" id="className" value="5ನೇ ತರಗತಿ" oninput="saveAll()"></div>
+    <div class="field"><label>ವಿಷಯ</label><input type="text" id="subject" value="ಪ್ರಥಮ ಭಾಷಾ ಕನ್ನಡ (ಸಿರಿ ಕನ್ನಡ)" oninput="saveAll()"></div>
+    <div class="field"><label>ಬೋಧಿಸುವ ಶಿಕ್ಷಕರ ಹೆಸರು</label><input type="text" id="teacherName" oninput="saveAll()"></div>
+  </div>
+</div>
+
+<div class="plans-container" id="plansContainer"></div>
+
+<footer class="screen-footer">
+  SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+</footer>
+
+<template id="lessonTemplate">
+  <div class="lesson-card" data-id="">
+    <div class="lesson-card-header">
+      <span class="tag">ಪಾಠ ಯೋಜನೆ</span>
+      <div class="card-actions">
+        <button class="btn-light" onclick="printSingle(this)">🖨️ ಈ ಪಾಠ ಪ್ರಿಂಟ್</button>
+        <button class="btn-danger" onclick="deleteCard(this)">🗑️ ತೆಗೆದುಹಾಕಿ</button>
+      </div>
+    </div>
+
+    <div class="lp-title-row">
+      <div class="field">
+        <label>ಘಟಕದ ಹೆಸರು (ಪಾಠದ ಹೆಸರು)</label>
+        <select class="f-unitName" onchange="onUnitChange(this)" oninput="saveAll()">
+          <optgroup label="ಗದ್ಯ ಭಾಗ">
+            <option value="ಒಟ್ಟಿಗೆ ಬಾಳುವ ಆನಂದ">೧. ಒಟ್ಟಿಗೆ ಬಾಳುವ ಆನಂದ</option>
+            <option value="ನದಿಯ ಅಳಲು">೨. ನದಿಯ ಅಳಲು</option>
+            <option value="ನಮ್ಮ ಮಾತು ಕೇಳಿ">೩. ನಮ್ಮ ಮಾತು ಕೇಳಿ</option>
+            <option value="ಜೀವದ ಮೌಲ್ಯ">೪. ಜೀವದ ಮೌಲ್ಯ</option>
+          </optgroup>
+          <optgroup label="ಪದ್ಯ ಭಾಗ">
+            <option value="ಗಿಡ ಮರ">೧. ಗಿಡ ಮರ</option>
+            <option value="ಸ್ವಾತಂತ್ರ್ಯದ ಹಣತೆ">೨. ಸ್ವಾತಂತ್ರ್ಯದ ಹಣತೆ</option>
+            <option value="ವಚನಗಳು">೩. ವಚನಗಳು</option>
+            <option value="ಕನ್ನಡ ಕನ್ನಡ ಬರ್ರಿ ನಮ್ಮ ಸಂಗಡ">೪. ಕನ್ನಡ ಕನ್ನಡ ಬರ್ರಿ ನಮ್ಮ ಸಂಗಡ</option>
+          </optgroup>
+          <optgroup label="ಪೂರಕ ಪಾಠಗಳು">
+            <option value="ಕಾಮನ ಬಿಲ್ಲು (ಪದ್ಯ)">ಪೂರಕ ೧. ಕಾಮನ ಬಿಲ್ಲು (ಪದ್ಯ)</option>
+            <option value="ನಾನು ಮತ್ತು ಹುಂಚಿಮರ (ಗದ್ಯ)">ಪೂರಕ ೨. ನಾನು ಮತ್ತು ಹುಂಚಿಮರ (ಗದ್ಯ)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field"><label>ಪ್ರಕಾರ</label>
+        <select class="f-genre" oninput="saveAll()">
+          <option value="ಗದ್ಯ">ಗದ್ಯ</option>
+          <option value="ಪದ್ಯ">ಪದ್ಯ</option>
+        </select>
+      </div>
+      <div class="field"><label>ಕ್ಷೇತ್ರ</label>
+        <select class="f-field" oninput="saveAll()">
+          <option>ಆಲಿಸುವುದು</option>
+          <option>ಮಾತನಾಡುವುದು</option>
+          <option>ಓದುವುದು</option>
+          <option>ಬರೆಯುವುದು</option>
+        </select>
+      </div>
+      <div class="field"><label>ದಿನಾಂಕ</label><input type="date" class="f-date" oninput="saveAll()"></div>
+    </div>
+
+    <div class="lp-sub-row">
+      <div class="field"><label>ಲೇಖಕರು / ಕವಿ</label><input type="text" class="f-author" oninput="saveAll()"></div>
+      <div class="field"><label>ಪುಟ ಸಂಖ್ಯೆ</label><input type="text" class="f-pageno" oninput="saveAll()"></div>
+      <div class="field"><label>ಬೋಧನಾ ಅವಧಿ (ಗಂಟೆಗಳು)</label><input type="text" class="f-hours" value="5" oninput="saveAll()"></div>
+    </div>
+
+    <div class="field lp-fullwidth lp-capacity">
+      <label>ಕಲಿಕಾ ಸಾಮರ್ಥ್ಯ</label>
+      <textarea class="f-capacity" oninput="saveAll()"></textarea>
+    </div>
+
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>ಹಂತ (5Es)</th>
+          <th>ಕಲಿಕಾಂಶಗಳು / ಚಟುವಟಿಕೆಯ ವಿವರ</th>
+          <th>ಕಲಿಕೆಗೆ ಅನುಕೂಲಿಸುವ ಚಟುವಟಿಕೆಗಳು</th>
+          <th>ಕಲಿಕೋಪಕರಣಗಳು</th>
+          <th>ಮೌಲ್ಯಮಾಪನ ಪ್ರಶ್ನೆಗಳು</th>
+          <th>ಶಿಕ್ಷಕರ ಸ್ವ ಅವಲೋಕನ</th>
+        </tr>
+      </thead>
+      <tbody class="stageBody"></tbody>
+    </table>
+
+    <div class="resources-row">
+      <div class="field"><label>ವ್ಯಾಕರಣಾಂಶಗಳ ವಿವರಣೆ</label><textarea class="f-grammar" oninput="saveAll()"></textarea></div>
+      <div class="field"><label>ಹೆಚ್ಚುವರಿ ಚಟುವಟಿಕೆ / ಯೋಜನಾ ಕಾರ್ಯ</label><textarea class="f-project" oninput="saveAll()"></textarea></div>
+    </div>
+
+    <div class="signature-row">
+      <div class="field"><label>ವರ್ಗ ಶಿಕ್ಷಕರ ಸಹಿ</label><input type="text" class="f-teacherSign" oninput="saveAll()"></div>
+      <div class="field"><label>ಮುಖ್ಯ ಗುರುಗಳ ಸಹಿ</label><input type="text" class="f-hmSign" oninput="saveAll()"></div>
+    </div>
+
+    <div class="print-footer">
+      SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+    </div>
+  </div>
+</template>
+
+<script>
+const LESSON_DATABASE = {
+  "ಒಟ್ಟಿಗೆ ಬಾಳುವ ಆನಂದ": {
+    genre: "ಗದ್ಯ", field: "ಮಾತನಾಡುವುದು", author: "ಜನಪದ ಕಥೆ", pageno: "1", hours: "5",
+    capacity: "ಪರಿಚಿತ ವಿಷಯಗಳ ಬಗ್ಗೆ ನಿರರ್ಗಳವಾಗಿ ಮತ್ತು ಸಹಜವಾಗಿ ಮಾತನಾಡುವುದು.",
+    grammar: "ವರ್ಣಮಾಲೆ (ಸ್ವರಗಳು, ವ್ಯಂಜನಗಳು, ಯೋಗವಾಹಗಳು).",
+    project: "ದಿನಪತ್ರಿಕೆಗಳಲ್ಲಿ ಬರುವ ಕಥೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ತೂಗುಪಟದಲ್ಲಿ ಅಂಟಿಸುವುದು.",
+    stages: [
+      {desc: "ಬೇವಿನ ಮರ ಮತ್ತು ಗುಂಡುಕಲ್ಲಿನ ಚಿತ್ರ ತೋರಿಸಿ ಕುತೂಹಲ ಮೂಡಿಸುವುದು.", activity: "ಗ್ರಾಮದಲ್ಲಿ ಕಂಡಿರುವ ಹೆಸರುವಾಸಿ ಮರ/ಕಲ್ಲುಗಳ ಬಗ್ಗೆ ಮಾತನಾಡಿಸುವುದು.", material: "ಪಾಠದ ಚಿತ್ರ, ಪ್ರವೇಶಿಕೆ", eval: "ಚಿತ್ರದಲ್ಲಿ ಏನಿದೆ?", reflect: ""},
+      {desc: "ಕಥೆಯನ್ನು ಶಿಕ್ಷಕರು ಮಾದರಿ ವಾಚನ ಮಾಡಿ ನಂತರ ಮಕ್ಕಳಿಂದ ಓದಿಸುವುದು.", activity: "ಜೋಡಿ/ಗುಂಪಿನಲ್ಲಿ ಪಾಠ ಓದಿಸಿ ಕಠಿಣ ಪದ ಗುರುತಿಸುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಗುಂಡುಕಲ್ಲು ಎಲ್ಲಿತ್ತು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ ಹಾಗೂ ಕಥೆಯ ಸಾರಾಂಶ.", activity: "ಕಂಟಕ, ಜಗಳ, ಜಂಬ ಪದಗಳ ಅರ್ಥ ತಿಳಿಸುವುದು.", material: "ನಿಘಂಟು, ಫಲಕ", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಬಿಟ್ಟ ಸ್ಥಳ ಭರ್ತಿ ಹಾಗೂ ಎರಡು-ಮೂರು ವಾಕ್ಯಗಳ ಉತ್ತರ.", activity: "ಅಭ್ಯಾಸ ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬರೆಸುವುದು.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿದ್ದಾರೆಯೇ?", reflect: ""},
+      {desc: "ಯೋಜನಾ ಕಾರ್ಯ ಹಾಗೂ ಸ್ವಮೌಲ್ಯಮಾಪನ.", activity: "ಕಥೆಗಳ ಸಂಗ್ರಹಣೆ.", material: "ಪತ್ರಿಕೆಗಳು", eval: "ಯೋಜನಾ ಕಾರ್ಯ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ನದಿಯ ಅಳಲು": {
+    genre: "ಗದ್ಯ", field: "ಆಲಿಸುವುದು", author: "ಸಮಿತಿ ರಚನೆ", pageno: "9", hours: "5",
+    capacity: "ಸಂವಾದ, ಚರ್ಚೆ ಹಾಗೂ ನಾಟಕಗಳನ್ನು ಆಲಿಸುವುದರ ಜೊತೆಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು.",
+    grammar: "ಗುಣಿತಾಕ್ಷರಗಳು ಮತ್ತು ಸಂಯುಕ್ತಾಕ್ಷರಗಳು.",
+    project: "ನದಿಗಳ ಮಾಲಿನ್ಯ ತಡೆಗಟ್ಟುವ ಅಂಶಗಳ ಪಟ್ಟಿ ಮಾಡಿ ಬರೆಯುವುದು.",
+    stages: [
+      {desc: "ಆಸ್ಪತ್ರೆಯಲ್ಲಿನ ಚಿತ್ರ ತೋರಿಸಿ ಸನ್ನಿವೇಶ ವಿವರಿಸುವುದು.", activity: "ನೀರಿನ ಮಾಲಿನ್ಯ ತೊಂದರೆಗಳ ಬಗ್ಗೆ ಚರ್ಚೆ.", material: "ಚಿತ್ರ", eval: "ಚಿತ್ರದಲ್ಲಿ ಏನು ನಡೆಯುತ್ತಿದೆ?", reflect: ""},
+      {desc: "ಸಂವಾದ ರೂಪದ ಪಾತ್ರಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ವಾಚನ.", activity: "ಮಕ್ಕಳಿಗೆ ಪಾತ್ರ ಹಂಚಿ ಓದಿಸುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಜಲದೇವತೆ ಏಕೆ ಬೇಸರಗೊಂಡಿದ್ದಳು?", reflect: ""},
+      {desc: "ಕಠಿಣ ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ.", activity: "ಪದಗಳ ಅರ್ಥ ಪಟ್ಟಿ ಮಾಡಿ ವಿವರಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳ ಅಭ್ಯಾಸ.", activity: "ಅಭ್ಯಾಸ ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬಿಡಿಸುವುದು.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ಸರಿಯಾದ ಆಯ್ಕೆ ಗುರುತಿಸಿದ್ದಾರೆಯೇ?", reflect: ""},
+      {desc: "ಘೋಷಣಾ ಫಲಕ ತಯಾರಿಕೆ.", activity: "'ನೀರು ಉಳಿಸಿ' ಫಲಕ ತಯಾರಿಸುವುದು.", material: "ಚಾರ್ಟ್", eval: "ಫಲಕ ತಯಾರಿಕೆ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ನಮ್ಮ ಮಾತು ಕೇಳಿ": {
+    genre: "ಗದ್ಯ", field: "ಓದುವುದು", author: "ಸಮಿತಿ ರಚನೆ", pageno: "17", hours: "5",
+    capacity: "ಚಿತ್ರಕಥೆ, ಭಿತ್ತಿಪತ್ರಗಳನ್ನು ಓದುವುದು.",
+    grammar: "ವಚನಗಳು (ಏಕವಚನ ಮತ್ತು ಬಹುವಚನ).",
+    project: "ಪ್ರಾಣಿಗಳ ಫಲಕಗಳಂತೆ ಒಂದು ಭಿತ್ತಿಪತ್ರ ಸಿದ್ಧಪಡಿಸಿ ಪ್ರದರ್ಶಿಸುವುದು.",
+    stages: [
+      {desc: "ಕಾಡಿನ ಪ್ರಾಣಿಗಳ ಚಿತ್ರ ತೋರಿಸಿ ಸಭೆಯ ಕಲ್ಪನೆ ಮೂಡಿಸುವುದು.", activity: "ಪ್ರಾಣಿಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ಹಂಚಿಕೊಳ್ಳುವುದು.", material: "ಚಿತ್ರ", eval: "ಯಾವ ಪ್ರಾಣಿಗಳಿವೆ?", reflect: ""},
+      {desc: "ಪ್ರತಿ ಪ್ರಾಣಿಯ ಫಲಕದ ಬರಹ ಓದಿಸುವುದು.", activity: "ಸಂದೇಶವನ್ನು ಗುಂಪಿನಲ್ಲಿ ಓದಿಸುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಕಾಡಿನ ಅಧಿಪತಿ ಯಾರು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ.", activity: "ಪ್ರತಿ ಪ್ರಾಣಿಯ ಸಂದೇಶ ಚರ್ಚಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ವಚನ ಬದಲಿಸುವ ಭಾಷಾಭ್ಯಾಸ.", activity: "ಏಕವಚನ-ಬಹುವಚನ ಅಭ್ಯಾಸ.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ವಚನ ಬದಲಾವಣೆ ಸರಿಯಿದೆಯೇ?", reflect: ""},
+      {desc: "ಯೋಜನಾ ಕಾರ್ಯ - ಭಿತ್ತಿಪತ್ರ ತಯಾರಿಕೆ.", activity: "ಭಿತ್ತಿಪತ್ರ ತಯಾರಿಸುವುದು.", material: "ಚಾರ್ಟ್", eval: "ರಚನೆ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ಜೀವದ ಮೌಲ್ಯ": {
+    genre: "ಗದ್ಯ", field: "ಓದುವುದು", author: "ಕಾನ್‌ಸ್ಟನ್ಸ್ ಜೆ ಫಾಸ್ಟರ್", pageno: "25", hours: "5",
+    capacity: "ಬರೆಹ ಮತ್ತು ಮುದ್ರಿತ ವಿಷಯಗಳನ್ನು ನಿರರ್ಗಳವಾಗಿ ಓದುವುದು.",
+    grammar: "ನಾಮಪದಗಳು (ರೂಢ, ಅಂಕಿತ, ಅನ್ವರ್ಥನಾಮ).",
+    project: "'ಪ್ರತಿಯೊಂದು ಜೀವಿಯನ್ನೂ ಕರುಣೆಯಿಂದ ನೋಡಬೇಕು' ಕುರಿತು ಪ್ರಬಂಧ.",
+    stages: [
+      {desc: "ವೈದ್ಯರ ಚಿತ್ರ ತೋರಿಸಿ ಕಥೆ ಕುರಿತು ಕುತೂಹಲ.", activity: "ವೈದ್ಯರ ಬಗ್ಗೆ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳುವುದು.", material: "ಚಿತ್ರ", eval: "ವೈದ್ಯರ ಕೆಲಸವೇನು?", reflect: ""},
+      {desc: "ಕಥೆಯನ್ನು ಹಂತಹಂತವಾಗಿ ಓದಿಸುವುದು.", activity: "ಪ್ಯಾರಾಗಳು ಓದಿ ಸಾರಾಂಶ ಹೇಳಿಸುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಮಗು ಹುಟ್ಟಿದಾಗ ಆಲೋಚನೆ ಏನು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ.", activity: "ಘಟನೆಗಳನ್ನು ಕ್ರಮವಾಗಿ ಜೋಡಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ನುಡಿಗಟ್ಟುಗಳ ಬಳಕೆ.", activity: "ನುಡಿಗಟ್ಟುಗಳ ಅರ್ಥ ಬರೆಯುವುದು.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ಬಳಕೆ ಸರಿಯಿದೆಯೇ?", reflect: ""},
+      {desc: "ಪ್ರಬಂಧ ರಚನೆ ಹಾಗೂ ಚರ್ಚೆ.", activity: "ಜೀವ ಕರುಣೆ ಕುರಿತು ಚರ್ಚೆ.", material: "ಪುಸ್ತಕ", eval: "ಮಂಡನೆ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ಗಿಡ ಮರ": {
+    genre: "ಪದ್ಯ", field: "ಆಲಿಸುವುದು", author: "ಡಾ. ಸತ್ಯಾನಂದ ಪಾತ್ರೋಟ", pageno: "30", hours: "4",
+    capacity: "ಕವಿತೆ, ಕಥೆಗಳನ್ನು ಆಲಿಸಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು.",
+    grammar: "ಲಿಂಗಗಳು ಹಾಗೂ 'ಅ' ಕಾರಾದಿ ಪದ ಜೋಡಣೆ.",
+    project: "ಪ್ರಕೃತಿಯಲ್ಲಿಲ್ಲದ ಭೇದಭಾವ ಕುರಿತು ಪ್ರಬಂಧ.",
+    stages: [
+      {desc: "ಗಿಡಮರದ ಚಿತ್ರ ತೋರಿಸಿ ಆಶಯ ತಿಳಿಸುವುದು.", activity: "ಬೆರಳುಗಳ ಆಕಾರದ ಬಗ್ಗೆ ಮಾತನಾಡಿಸುವುದು.", material: "ಚಿತ್ರ", eval: "ಚಿತ್ರದಲ್ಲಿ ಏನಿದೆ?", reflect: ""},
+      {desc: "ಕವಿತೆಯನ್ನು ಲಯಬದ್ಧವಾಗಿ ವಾಚಿಸುವುದು.", activity: "ಸಾಮೂಹಿಕ ಪುನರುಚ್ಚಾರ.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಗಿಡಮರ ಏನೆಲ್ಲಾ ಎಣಿಸುವುದಿಲ್ಲ?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ.", activity: "ಕವಿತೆಯ ಸಾರಾಂಶ ಚರ್ಚಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಪದ್ಯದ ಬಿಟ್ಟ ಸ್ಥಳ ಹಾಗೂ ಪದ ವರ್ಗೀಕರಣ.", activity: "ಅಭ್ಯಾಸದ ಪ್ರಶ್ನೆ ಬಿಡಿಸುವುದು.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ವರ್ಗೀಕರಣ ಸರಿಯಿದೆಯೇ?", reflect: ""},
+      {desc: "ಪ್ರಬಂಧ ರಚನೆ.", activity: "ಪುಟ್ಟ ಪ್ರಬಂಧ ಬರೆಸುವುದು.", material: "ಪುಸ್ತಕ", eval: "ಬರವಣಿಗೆ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ಸ್ವಾತಂತ್ರ್ಯದ ಹಣತೆ": {
+    genre: "ಪದ್ಯ", field: "ಓದುವುದು", author: "ಕೆ. ಎಸ್. ನಿಸಾರ್ ಅಹಮ್ಮದ್", pageno: "33", hours: "4",
+    capacity: "ಪದ್ಯದ ವಿಷಯಗಳನ್ನು ಓದಿ ತಾರ್ಕಿಕವಾಗಿ ತೀರ್ಮಾನಿಸುವುದು.",
+    grammar: "ಗುಣ ವಿಶೇಷಣಗಳು.",
+    project: "'ನಿತ್ಯೋತ್ಸವ' ಕವನ ಸಂಗ್ರಹಿಸಿ ಹಾಡುವುದು.",
+    stages: [
+      {desc: "ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರರ ಚಿತ್ರ ತೋರಿಸುವುದು.", activity: "ಸ್ವಾತಂತ್ರ್ಯದ ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡುವುದು.", material: "ಚಿತ್ರ", eval: "ಚಿತ್ರದಲ್ಲಿ ಏನು ಕಾಣುತ್ತಿದೆ?", reflect: ""},
+      {desc: "ಪದ್ಯವನ್ನು ಭಾವಪೂರ್ಣವಾಗಿ ವಾಚಿಸುವುದು.", activity: "ಪದ್ಯದ ಸಾಲುಗಳನ್ನು ವಿವರಿಸುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಸದಾ ಉರಿಯುತ್ತಿರಬೇಕಾದುದು ಯಾವುದು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ.", activity: "ಪದಗಳ ಅರ್ಥ ಪಟ್ಟಿ ವಿವರಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಕಂಠಪಾಠ ಪದ್ಯ ಹಾಗೂ ಗುಣವಿಶೇಷಣ.", activity: "ಅಭ್ಯಾಸದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ಕಂಠಪಾಠ ಒಪ್ಪಿಸಿದ್ದಾರೆಯೇ?", reflect: ""},
+      {desc: "ಕವಿ ಪರಿಚಯ ಹಾಗೂ ಕವನ ಹಾಡುವುದು.", activity: "ಕವನ ಹಾಡುವಿಕೆ.", material: "ಪುಸ್ತಕ", eval: "ಹಾಡುಗಾರಿಕೆ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ವಚನಗಳು": {
+    genre: "ಪದ್ಯ", field: "ಬರೆಯುವುದು", author: "ಬಸವಣ್ಣ, ಅಂಬಿಗರ ಚೌಡಯ್ಯ, ಅಕ್ಕಮಹಾದೇವಿ, ಆಯ್ದಕ್ಕಿ ಲಕ್ಕಮ್ಮ", pageno: "37", hours: "5",
+    capacity: "ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯುವುದು.",
+    grammar: "ಸಂಧಿ ಪರಿಚಯ.",
+    project: "ಮುದ್ರಿತ ಕರಪತ್ರ ಹಾಗೂ ಲಗ್ನಪತ್ರಿಕೆ ಸಂಗ್ರಹ.",
+    stages: [
+      {desc: "ವಚನಕಾರರ ಚಿತ್ರ ತೋರಿಸಿ ಪರಿಚಯಿಸುವುದು.", activity: "ಶರಣರ ಬಗ್ಗೆ ಮಾಹಿತಿ ಹಂಚಿಕೊಳ್ಳುವುದು.", material: "ಚಿತ್ರ", eval: "ಚಿತ್ರದಲ್ಲಿ ಯಾರಿದ್ದಾರೆ?", reflect: ""},
+      {desc: "ವಚನ ವಾಚನ ಹಾಗೂ ಲಯ ಗ್ರಹಿಸುವುದು.", activity: "ವಚನಗಳನ್ನು ಓದಿಸಿ ಅರ್ಥ ವಿವರಿಸುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಅಂತರಂಗಶುದ್ಧಿ ಎಂದರೇನು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ವಿವರಣೆ ಹಾಗೂ ಸಂದೇಶ.", activity: "ವಚನಗಳ ಆಶಯ ಚರ್ಚಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಕಂಠಪಾಠ ಹಾಗೂ ಸಂಧಿ ಅಭ್ಯಾಸ.", activity: "ಸಂಧಿ ಉದಾಹರಣೆಗಳ ಅಭ್ಯಾಸ.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ಸಂಧಿ ಕಾರ್ಯ ಗುರುತಿಸಿದೆಯೇ?", reflect: ""},
+      {desc: "ವಚನ ಸಂಗ್ರಹ ಹಾಗೂ ಸಾಮೂಹಿಕ ಗಾಯನ.", activity: "ವಚನಗಳನ್ನು ಹಾಡುವುದು.", material: "ಪುಸ್ತಕ", eval: "ಗಾಯನ ಹೇಗಿದೆ?", reflect: ""}
+    ]
+  },
+  "ಕನ್ನಡ ಕನ್ನಡ ಬರ್ರಿ ನಮ್ಮ ಸಂಗಡ": {
+    genre: "ಪದ್ಯ", field: "ಆಲಿಸುವುದು", author: "ಚಂದ್ರಶೇಖರ ಪಾಟೀಲ", pageno: "44", hours: "4",
+    capacity: "ಸಂಭಾಷಣೆ, ಸಂವಾದ ಮತ್ತು ಚರ್ಚೆಗಳನ್ನು ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳುವುದು.",
+    grammar: "ಕನ್ನಡ ಸಂಧಿಗಳು (ಲೋಪ, ಆಗಮ, ಆದೇಶ).",
+    project: "ಕನ್ನಡ ನಾಡಿನ ಅರಣ್ಯ ಸಂಪತ್ತು ಮಾಹಿತಿ ಸಂಗ್ರಹ.",
+    stages: [
+      {desc: "ಕರ್ನಾಟಕ ನಕ್ಷೆ ತೋರಿಸಿ ಅಭಿಮಾನ ಮೂಡಿಸುವುದು.", activity: "ನಾಡಿನ ಬಗ್ಗೆ ಅನಿಸಿಕೆ ಹಂಚಿಕೊಳ್ಳುವುದು.", material: "ನಕ್ಷೆ", eval: "ಚಿತ್ರದಲ್ಲಿ ಏನಿದೆ?", reflect: ""},
+      {desc: "ಪದ್ಯವನ್ನು ಲಯಬದ್ಧವಾಗಿ ಆಲಿಸುವುದು.", activity: "ಸಾಮೂಹಿಕ ಗಾಯನ.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಎಲ್ಲೆಲ್ಲೂ ಉಸಿರಬೇಕಾದುದು ಯಾವುದು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ಹಾಗೂ ಕನ್ನಡಾಭಿಮಾನ.", activity: "ಸಾರಾಂಶ ಚರ್ಚಿಸುವುದು.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಕನ್ನಡ ಸಂಧಿಗಳ ವಿವರಣೆ ಮತ್ತು ಅಭ್ಯಾಸ.", activity: "ಸಂಧಿ ಪದ ಬಿಡಿಸುವುದು.", material: "ಅಭ್ಯಾಸ ಪುಸ್ತಕ", eval: "ಸಂಧಿ ಬಿಡಿಸುವುದು ಸರಿಯಿದೆಯೇ?", reflect: ""},
+      {desc: "ಪ್ರವಾಸ ಯೋಜನೆ ಚರ್ಚೆ.", activity: "ಮಾಹಿತಿ ಸಂಗ್ರಹ ಪಟ್ಟಿ ಮಾಡುವುದು.", material: "ಪುಸ್ತಕ", eval: "ಮಾಹಿತಿ ಹೇಗಿದೆ?", reflect: ""}]
+  },
+  "ಕಾಮನ ಬಿಲ್ಲು (ಪದ್ಯ)": {
+    genre: "ಪದ್ಯ", field: "ಆಲಿಸುವುದು", author: "ನಿಂಗಣ್ಣ ಕುಂಟಿ", pageno: "55", hours: "2",
+    capacity: "ಪ್ರಕೃತಿ ವಿದ್ಯಮಾನಗಳ ಬಗೆಗಿನ ಕವಿತೆಗಳನ್ನು ಆಲಿಸಿ ಆನಂದಿಸುವುದು.",
+    grammar: "ಬಣ್ಣಗಳ ಹೆಸರುಗಳ ಪುನರಾವರ್ತನೆ.",
+    project: "ಮಳೆಗಾಲದ ಕಾಮನಬಿಲ್ಲು ಅನುಭವ ಬರೆಯುವುದು.",
+    stages: [
+      {desc: "ಕಾಮನಬಿಲ್ಲಿನ ಚಿತ್ರ ತೋರಿಸುವುದು.", activity: "ಅನುಭವ ಹಂಚಿಕೊಳ್ಳುವುದು.", material: "ಚಿತ್ರ", eval: "ಕಾಮನಬಿಲ್ಲು ಯಾವಾಗ ಕಾಣುತ್ತದೆ?", reflect: ""},
+      {desc: "ಪದ್ಯ ವಾಚನ.", activity: "ಪದ್ಯ ಓದುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಬಣ್ಣಗಳು ಯಾವುವು?", reflect: ""},
+      {desc: "ಪದ್ಯದ ಸಾರಾಂಶ ಹಾಗೂ ಬಣ್ಣಗಳ ಪರಿಚಯ.", activity: "ಬಣ್ಣ ಪಟ್ಟಿ ಮಾಡುವುದು.", material: "ಫಲಕ", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ಕಾಮನಬಿಲ್ಲು ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬುವುದು.", activity: "ಚಿತ್ರಕಲೆ.", material: "ಬಣ್ಣಗಳು", eval: "ಏಳು ಬಣ್ಣ ತುಂಬಿದ್ದಾರೆಯೇ?", reflect: ""},
+      {desc: "ಸ್ವಂತ ಅನುಭವ ಬರೆಯುವುದು.", activity: "ಅನುಭವ ಬರೆಸುವುದು.", material: "ಪುಸ್ತಕ", eval: "ಬರವಣಿಗೆ ಹೇಗಿದೆ?", reflect: ""}]
+  },
+  "ನಾನು ಮತ್ತು ಹುಂಚಿಮರ (ಗದ್ಯ)": {
+    genre: "ಗದ್ಯ", field: "ಓದುವುದು", author: "ಗುರುಸಿದ್ಧಯ್ಯ ಹನ್ನೆರಡುಮಠ", pageno: "57", hours: "2",
+    capacity: "ಬರೆಹ ಮತ್ತು ಮುದ್ರಿತ ವಿಷಯಗಳನ್ನು ಓದುವುದು; ಮೂಢನಂಬಿಕೆ ಎಚ್ಚರಿಕೆ.",
+    grammar: "ಮೂಢನಂಬಿಕೆ ಕುರಿತ ಪದಗಳ ಚರ್ಚೆ.",
+    project: "ಮೂಢನಂಬಿಕೆಗಳ ಪಟ್ಟಿ ಮಾಡಿ ವೈಜ್ಞಾನಿಕ ಕಾರಣ ಕಂಡುಹಿಡಿಯುವುದು.",
+    stages: [
+      {desc: "ಹುಂಚಿಮರದ ಚಿತ್ರ ತೋರಿಸಿ ಕುತೂಹಲ ಮೂಡಿಸುವುದು.", activity: "ಮೂಢನಂಬಿಕೆ ಬಗ್ಗೆ ಮಾತನಾಡಿಸುವುದು.", material: "ಚಿತ್ರ", eval: "ಚಿತ್ರದಲ್ಲಿ ಏನಿದೆ?", reflect: ""},
+      {desc: "ಕಥೆ ಓದುವುದು.", activity: "ಗುಂಪಿನಲ್ಲಿ ಪಾಠ ಓದುವುದು.", material: "ಪಠ್ಯಪುಸ್ತಕ", eval: "ಹುಂಚಿಮರ ಏಕೆ ಕಡಿದರು?", reflect: ""},
+      {desc: "ಪದಗಳ ಅರ್ಥ ಹಾಗೂ ಕಥೆಯ ನೀತಿ.", activity: "ಪರಿಣಾಮಗಳ ಚರ್ಚೆ.", material: "ನಿಘಂಟು", eval: "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", reflect: ""},
+      {desc: "ವೈಜ್ಞಾನಿಕ ಸತ್ಯದ ಬಗ್ಗೆ ಚರ್ಚೆ.", activity: "ಕಾರಣ ಚರ್ಚಿಸುವುದು.", material: "ಚಾರ್ಟ್", eval: "ಪಟ್ಟಿ ಸರಿಯಿದೆಯೇ?", reflect: ""},
+      {desc: "ಜಾಗೃತಿ ಘೋಷಣಾ ಫಲಕ ತಯಾರಿಕೆ.", activity: "ಫಲಕ ಪ್ರದರ್ಶನ.", material: "ಬಣ್ಣದ ಕಾಗದ", eval: "ಫಲಕ ರಚನೆ ಹೇಗಿದೆ?", reflect: ""}]
+  }
+};
+
+const STAGES = ["Engage","Explore","Explain","Expand","Evaluate"];
+const STAGE_KN = {
+  "Engage":"ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆ",
+  "Explore":"ಪತ್ತೆಹಚ್ಚುವಿಕೆ",
+  "Explain":"ವಿವರಣೆ",
+  "Expand":"ವಿಸ್ತರಣೆ",
+  "Evaluate":"ಮೌಲ್ಯಮಾಪನ"
+};
+const STORAGE_KEY = "kannada_patha_yojane_5th_std_v5";
+let idCounter = 0;
+
+function buildStageRows(existingRows){
+  let rows = "";
+  STAGES.forEach((st, i)=>{
+    const d = (existingRows && existingRows[i]) ? existingRows[i] : {desc:"",activity:"",material:"",eval:"",reflect:""};
+    rows += `<tr data-stage="${st}">
+      <td class="stage-cell">${st}<br><small>${STAGE_KN[st]}</small></td>
+      <td><textarea class="stg-desc" oninput="saveAll()">${d.desc || ""}</textarea></td>
+      <td><textarea class="stg-activity" oninput="saveAll()">${d.activity || ""}</textarea></td>
+      <td><textarea class="stg-material" oninput="saveAll()">${d.material || ""}</textarea></td>
+      <td><textarea class="stg-eval" oninput="saveAll()">${d.eval || ""}</textarea></td>
+      <td><textarea class="stg-reflect" oninput="saveAll()">${d.reflect || ""}</textarea></td>
+    </tr>`;
+  });
+  return rows;
+}
+
+function onUnitChange(selectEl){
+  const card = selectEl.closest('.lesson-card');
+  const unitName = selectEl.value;
+  const lessonInfo = LESSON_DATABASE[unitName];
+  if(lessonInfo){
+    card.querySelector('.f-genre').value = lessonInfo.genre;
+    card.querySelector('.f-field').value = lessonInfo.field;
+    card.querySelector('.f-author').value = lessonInfo.author;
+    card.querySelector('.f-pageno').value = lessonInfo.pageno;
+    card.querySelector('.f-hours').value = lessonInfo.hours;
+    card.querySelector('.f-capacity').value = lessonInfo.capacity;
+    card.querySelector('.f-grammar').value = lessonInfo.grammar;
+    card.querySelector('.f-project').value = lessonInfo.project;
+    
+    const tbody = card.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(lessonInfo.stages);
+  }
+  saveAll();
+}
+
+function addLessonCard(unitKey = null, data = null){
+  const container = document.getElementById('plansContainer');
+  const tpl = document.getElementById('lessonTemplate');
+  const clone = tpl.content.cloneNode(true);
+  const card = clone.querySelector('.lesson-card');
+  idCounter++;
+  card.dataset.id = "card_" + Date.now() + "_" + idCounter;
+
+  container.appendChild(clone);
+  const added = container.lastElementChild;
+  const unitSelect = added.querySelector('.f-unitName');
+
+  if(data){
+    unitSelect.value = data.unitName || "ಒಟ್ಟಿಗೆ ಬಾಳುವ ಆನಂದ";
+    added.querySelector('.f-genre').value = data.genre || "ಗದ್ಯ";
+    added.querySelector('.f-field').value = data.field || "ಮಾತನಾಡುವುದು";
+    added.querySelector('.f-date').value = data.date || "";
+    added.querySelector('.f-author').value = data.author || "";
+    added.querySelector('.f-pageno').value = data.pageno || "";
+    added.querySelector('.f-hours').value = data.hours || "5";
+    added.querySelector('.f-capacity').value = data.capacity || "";
+    added.querySelector('.f-grammar').value = data.grammar || "";
+    added.querySelector('.f-project').value = data.project || "";
+    added.querySelector('.f-teacherSign').value = data.teacherSign || "";
+    added.querySelector('.f-hmSign').value = data.hmSign || "";
+
+    const tbody = added.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(data.stages);
+  } else if(unitKey) {
+    unitSelect.value = unitKey;
+    onUnitChange(unitSelect);
+  } else {
+    unitSelect.value = "ಒಟ್ಟಿಗೆ ಬಾಳುವ ಆನಂದ";
+    onUnitChange(unitSelect);
+  }
+  saveAll();
+  return added;
+}
+
+function deleteCard(btn){
+  if(!confirm("ಈ ಪಾಠ ಯೋಜನೆಯನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?")) return;
+  const card = btn.closest('.lesson-card');
+  card.remove();
+  saveAll();
+}
+
+function printSingle(btn){
+  const card = btn.closest('.lesson-card');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  card.classList.add('print-target');
+  document.body.classList.add('print-single');
+  window.print();
+  setTimeout(()=>{
+    document.body.classList.remove('print-single');
+    card.classList.remove('print-target');
+  }, 500);
+}
+
+function printAll(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  
+  document.body.classList.remove('print-single');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  setTimeout(() => {
+    window.print();
+  }, 300);
+}
+
+function loadAllLessons(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+}
+
+function collectData(){
+  const school = {
+    schoolName: val('schoolName'), taluk: val('taluk'), district: val('district'),
+    cluster: val('cluster'), year: val('year'), className: val('className'),
+    subject: val('subject'), teacherName: val('teacherName')
+  };
+  const cards = [];
+  document.querySelectorAll('.lesson-card').forEach(card=>{
+    const stages = [];
+    card.querySelectorAll('.stageBody tr').forEach(tr=>{
+      stages.push({
+        desc: tr.querySelector('.stg-desc').value,
+        activity: tr.querySelector('.stg-activity').value,
+        material: tr.querySelector('.stg-material').value,
+        eval: tr.querySelector('.stg-eval').value,
+        reflect: tr.querySelector('.stg-reflect').value
+      });
+    });
+    cards.push({
+      unitName: card.querySelector('.f-unitName').value,
+      genre: card.querySelector('.f-genre').value,
+      field: card.querySelector('.f-field').value,
+      date: card.querySelector('.f-date').value,
+      author: card.querySelector('.f-author').value,
+      pageno: card.querySelector('.f-pageno').value,
+      hours: card.querySelector('.f-hours').value,
+      capacity: card.querySelector('.f-capacity').value,
+      grammar: card.querySelector('.f-grammar').value,
+      project: card.querySelector('.f-project').value,
+      teacherSign: card.querySelector('.f-teacherSign').value,
+      hmSign: card.querySelector('.f-hmSign').value,
+      stages: stages
+    });
+  });
+  return {school, cards};
+}
+function val(id){ const el = document.getElementById(id); return el ? el.value : ""; }
+
+let saveTimer = null;
+function saveAll(){
+  const status = document.getElementById('saveStatus');
+  status.textContent = "ಉಳಿಸಲಾಗುತ್ತಿದೆ...";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      status.textContent = "✔ ಸ್ವಯಂ ಉಳಿಸಲಾಗಿದೆ (" + new Date().toLocaleTimeString('kn-IN') + ")";
+    }catch(e){
+      status.textContent = "⚠ ಉಳಿಸುವಿಕೆ ವಿಫಲ";
+    }
+  }, 400);
+}
+
+function resetToDefault(){
+  if(confirm("ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಅಳಿಸಿ ಮೂಲ ಮಾಹಿತಿಯನ್ನು ಮರುಹೊಂದಿಸುವುದೇ?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    loadAll();
+  }
+}
+
+function loadAll(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  let data = null;
+  
+  if(raw){
+    try{
+      data = JSON.parse(raw);
+    }catch(e){
+      console.error(e);
+    }
+  }
+
+  if(data && data.school){
+    Object.keys(data.school).forEach(k=>{
+      const el = document.getElementById(k);
+      if(el) el.value = data.school[k] || "";
+    });
+  } else {
+    document.getElementById('className').value = "5ನೇ ತರಗತಿ";
+    document.getElementById('subject').value = "ಪ್ರಥಮ ಭಾಷಾ ಕನ್ನಡ (ಸಿರಿ ಕನ್ನಡ)";
+    document.getElementById('year').value = "2026-27";
+  }
+  
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  
+  if(data && data.cards && data.cards.length){
+    data.cards.forEach(c=>addLessonCard(null, c));
+  } else {
+    addLessonCard();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', loadAll);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ಇದು ಮೊಬೈಲ್‌ನಲ್ಲಿಯೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ವ್ಯೂ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ -->
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಪೇಜ್ ಶೀರ್ಷಿಕೆ</title>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:16px;">
+<br> ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
+
+
